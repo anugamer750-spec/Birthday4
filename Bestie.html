@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Pali! 🎂💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'Comic Neue', cursive;
+  background: linear-gradient(135deg, #ffe0f0, #fff0f5);
+  min-height: 100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow-x:hidden;
+  color:#ff69b4;
+  text-align:center;
+  position:relative;
+  cursor:default;
+}
+
+/* Full screen overlays */
+.full-screen {
+  position:fixed;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  z-index:1000;
+}
+
+/* Night start screen */
+#night-screen {
+  background: radial-gradient(circle at top, #222 0%, #000 45%, #0b0015 100%);
+  color:#fff;
+}
+
+.stars {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+}
+.star-dot {
+  position:absolute;
+  width:3px;
+  height:3px;
+  border-radius:50%;
+  background:#fff;
+  opacity:0.8;
+  animation: twinkle 2s infinite;
+}
+@keyframes twinkle {
+  0% {opacity:0.2; transform:scale(1);}
+  50% {opacity:1; transform:scale(1.4);}
+  100% {opacity:0.2; transform:scale(1);}
+}
+
+.night-title {
+  font-family:'Pacifico', cursive;
+  font-size:2.4rem;
+  margin-bottom:10px;
+}
+.night-sub {
+  font-size:1.2rem;
+  opacity:0.9;
+  margin-bottom:25px;
+}
+
+/* Candle screen */
+#candle-screen {
+  background:linear-gradient(160deg, #1b002b, #3b0044);
+  color:#ffd1f9;
+  display:none;
+}
+
+.candle-wrapper {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+}
+
+.candle-cake {
+  width:160px;
+  height:120px;
+  background:#ffb6c1;
+  border-radius:20px 20px 10px 10px;
+  position:relative;
+  box-shadow:0 8px 20px rgba(255,182,193,0.6);
+}
+.candle-cake::before {
+  content:"";
+  position:absolute;
+  inset:0 10px auto 10px;
+  height:20px;
+  background:repeating-linear-gradient(
+    -45deg,
+    #ff69b4 0 10px,
+    #fff 10px 20px
+  );
+  border-radius:18px 18px 5px 5px;
+}
+.candle {
+  position:absolute;
+  top:-45px;
+  left:50%;
+  transform:translateX(-50%);
+  width:16px;
+  height:40px;
+  background:#fff;
+  border-radius:8px;
+  box-shadow:0 0 5px rgba(255,255,255,0.7);
+}
+.flame {
+  position:absolute;
+  top:-18px;
+  left:50%;
+  transform:translateX(-50%);
+  width:18px;
+  height:26px;
+  background:radial-gradient(circle at 30% 20%, #fff 0, #ffe066 30%, #ff8c42 60%, transparent 70%);
+  border-radius:50% 50% 50% 50%;
+  animation: flicker 0.2s infinite;
+  transform-origin:bottom center;
+}
+@keyframes flicker {
+  0% {transform:translateX(-50%) scale(1);}
+  50% {transform:translateX(-52%) scale(1.1);}
+  100% {transform:translateX(-48%) scale(0.95);}
+}
+.flame.blown {
+  opacity:0;
+  animation:none;
+}
+
+.candle-face {
+  position:absolute;
+  bottom:30px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:1.5rem;
+}
+
+/* Main kawaii card */
+.main-card {
+  background:rgba(255,192,203,0.3);
+  border-radius:25px;
+  padding:30px 40px;
+  box-shadow:5px 5px 25px rgba(255,182,193,0.6);
+  backdrop-filter:blur(8px);
+  max-width:700px;
+  margin:20px;
+  display:none; /* hidden until candles blown */
+}
+
+h1 {
+  font-family:'Pacifico', cursive;
+  font-size:3rem;
+  margin-bottom:10px;
+  text-shadow:2px 2px #ffc0cb;
+}
+
+.main-text {
+  font-size:1.2rem;
+  margin-bottom:20px;
+}
+
+.cute-button {
+  background-color:#ffb6c1;
+  color:white;
+  border:none;
+  padding:14px 35px;
+  border-radius:30px;
+  font-size:1.1rem;
+  cursor:pointer;
+  box-shadow:3px 3px 15px #ff69b4;
+  transition:transform 0.2s, background-color 0.2s, box-shadow 0.3s;
+  margin:8px;
+}
+.cute-button:hover {
+  transform:scale(1.1);
+  background-color:#ff69b4;
+  box-shadow:4px 4px 20px #ff1493;
+}
+
+.heart {
+  font-size:2.5rem;
+  animation:pulse 1s infinite;
+  margin-top:15px;
+}
+@keyframes pulse {
+  0% {transform:scale(1);}
+  50% {transform:scale(1.4);}
+  100% {transform:scale(1);}
+}
+
+/* Cake section */
+#cake-section {
+  margin-top:20px;
+  display:none;
+}
+#cake-emoji {
+  font-size:3.5rem;
+  transition:transform 0.3s;
+}
+#cake-emoji.cut {
+  transform:scale(1.1) rotate(-8deg);
+}
+
+.final-message {
+  margin-top:18px;
+  font-size:1.1rem;
+  font-weight:bold;
+  color:#ff3b7f;
+  display:none;
+}
+
+/* Sparkles */
+.sparkle {
+  position:absolute;
+  width:10px;
+  height:10px;
+  background:#ff69b4;
+  border-radius:50%;
+  opacity:0.8;
+  animation:sparkleAnim 2s infinite;
+}
+@keyframes sparkleAnim {
+  0% { transform:translateY(0) scale(1); opacity:1; }
+  50% { transform:translateY(-20px) scale(1.5); opacity:0.5; }
+  100% { transform:translateY(0) scale(1); opacity:1; }
+}
+
+/* Confetti */
+.confetti {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+  z-index:900;
+}
+.confetti-piece {
+  position:absolute;
+  width:10px;
+  height:10px;
+  opacity:0.8;
+  animation:confettiFall linear forwards;
+  border-radius:2px;
+}
+@keyframes confettiFall {
+  0% {transform:translateY(-10px) rotate(0deg); opacity:1;}
+  100% {transform:translateY(100vh) rotate(360deg); opacity:0;}
+}
+
+/* Floating messages & icons */
+.floating-msg {
+  position:absolute;
+  font-size:1rem;
+  color:#ff69b4;
+  font-weight:bold;
+  animation:floatUp 2s forwards;
+}
+@keyframes floatUp {
+  0% {transform:translateY(0) scale(1); opacity:1;}
+  100% {transform:translateY(-120px) scale(1.3); opacity:0;}
+}
+.floating-icon {
+  position:absolute;
+  font-size:1.5rem;
+  pointer-events:none;
+  animation:floatIcon 3s forwards;
+  opacity:0.9;
+}
+@keyframes floatIcon {
+  0% {transform:translateY(0) scale(1); opacity:1;}
+  100% {transform:translateY(-150px) scale(1.5); opacity:0;}
+}
+
+/* Responsive */
+@media (max-width:600px){
+  .main-card { padding:20px; }
+  h1 { font-size:2.3rem; }
+  .main-text { font-size:1rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NIGHT START SCREEN -->
+<div id="night-screen" class="full-screen">
+  <div class="stars" id="stars-container"></div>
+  <div class="night-title">Hey Pali ✨</div>
+  <div class="night-sub">Tonight is all about you.</div>
+  <button class="cute-button" onclick="goToCandles()">Start the night 🌙</button>
+</div>
+
+<!-- CANDLE SCREEN -->
+<div id="candle-screen" class="full-screen">
+  <div class="candle-wrapper">
+    <div style="font-size:1.3rem; margin-bottom:12px;">It's your day… blow the candles 🎂</div>
+    <div class="candle-cake">
+      <div class="candle">
+        <div id="flame" class="flame"></div>
+      </div>
+      <div class="candle-face">(*˘︶˘*)💖</div>
+    </div>
+    <button class="cute-button" onclick="blowCandles()">Blow the candles ✨</button>
+  </div>
+</div>
+
+<!-- MAIN BIRTHDAY CARD -->
+<div class="main-card" id="main-card">
+  <h1>Happy Birthday, Pali! 💖</h1>
+  <p class="main-text">
+    May your day be soft, silly and full of the kind of happiness you spread around without even trying.  
+    Today is all yours. 🎂✨
+  </p>
+
+  <button class="cute-button" onclick="celebrateMore()">More sparkles 🎉</button>
+  <button class="cute-button" onclick="showCake()">Bring the cake 🍰</button>
+
+  <div id="cake-section">
+    <div id="cake-emoji">🎂</div>
+    <button class="cute-button" onclick="cutCake()">Cut the cake 🔪🎂</button>
+    <div class="final-message" id="final-message">
+      Bro, you were with me at my lowest — I’ll stand with you till the very end. 🤍
+    </div>
+  </div>
+
+  <div class="heart">💖</div>
+</div>
+
+<!-- Confetti Container -->
+<div class="confetti" id="confetti"></div>
+
+<!-- MUSIC (put your Song.mp3 in same folder) -->
+<audio id="cute-music" loop>
+  <source src="Song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// ===== Night stars =====
+const starsContainer = document.getElementById('stars-container');
+for (let i = 0; i < 60; i++) {
+  const s = document.createElement('div');
+  s.className = 'star-dot';
+  s.style.left = Math.random() * 100 + '%';
+  s.style.top = Math.random() * 100 + '%';
+  s.style.animationDelay = (Math.random() * 2) + 's';
+  starsContainer.appendChild(s);
+}
+
+// ===== Sparkles on main page background =====
+for (let i = 0; i < 25; i++) {
+  const sparkle = document.createElement('div');
+  sparkle.className = 'sparkle';
+  sparkle.style.left = Math.random() * 100 + '%';
+  sparkle.style.top = (20 + Math.random() * 60) + '%';
+  sparkle.style.animationDelay = Math.random() * 2 + 's';
+  sparkle.style.width = sparkle.style.height = (5 + Math.random() * 10) + 'px';
+  document.body.appendChild(sparkle);
+}
+
+// ===== Messages for confetti moments =====
+const messages = [
+  "You're the best! 💖",
+  "Love you! 😘",
+  "Cutest ho tum 🌸",
+  "You make me smile 😊",
+  "Forever besties 💕"
+];
+
+// ===== Screen flow =====
+function goToCandles() {
+  document.getElementById('night-screen').style.display = 'none';
+  document.getElementById('candle-screen').style.display = 'flex';
+}
+
+function blowCandles() {
+  const flame = document.getElementById('flame');
+  flame.classList.add('blown');
+
+  // Thoda sa wait, phir main card + music
+  setTimeout(() => {
+    startMusic();
+    document.getElementById('candle-screen').style.display = 'none';
+    document.getElementById('main-card').style.display = 'block';
+    celebrateMore(); // first confetti when main opens
+  }, 800);
+}
+
+// ===== Music (lower volume) =====
+const music = document.getElementById('cute-music');
+function startMusic() {
+  music.volume = 0.25; // yaha se volume control (0.0–1.0)
+  music.play().catch(err => {
+    console.log("Music blocked:", err);
+    // agar block hua to user ko pata chale
+    alert("Tap again if music doesn’t start, okay? 💖");
+  });
+}
+
+// ===== Confetti + floating messages =====
+function celebrateMore() {
+  showConfettiAndMessages();
+}
+
+function showConfettiAndMessages() {
+  const confettiContainer = document.getElementById('confetti');
+
+  // Confetti
+  for (let i = 0; i < 50; i++) {
+    let confetti = document.createElement('div');
+    confetti.className = 'confetti-piece';
+    confetti.style.left = Math.random() * window.innerWidth + 'px';
+    confetti.style.top = '-20px';
+    confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 70%)`;
+    confetti.style.animationDuration = (2 + Math.random() * 3) + 's';
+    confettiContainer.appendChild(confetti);
+    setTimeout(() => confetti.remove(), 5000);
+  }
+
+  // Messages
+  for (let i = 0; i < messages.length; i++) {
+    let msg = document.createElement('div');
+    msg.className = 'floating-msg';
+    msg.textContent = messages[i];
+    msg.style.left = (30 + Math.random() * 40) + '%';
+    msg.style.top = (50 + Math.random() * 10) + '%';
+    document.body.appendChild(msg);
+    setTimeout(() => msg.remove(), 2000);
+  }
+}
+
+// ===== Cake logic =====
+function showCake() {
+  const cakeSection = document.getElementById('cake-section');
+  cakeSection.style.display = 'block';
+}
+
+function cutCake() {
+  const cakeEmoji = document.getElementById('cake-emoji');
+  const finalMsg = document.getElementById('final-message');
+  cakeEmoji.textContent = '🍰';
+  cakeEmoji.classList.add('cut');
+  finalMsg.style.display = 'block';
+  celebrateMore();
+}
+
+// ===== Hearts & stars follow mouse =====
+document.addEventListener('mousemove', e => {
+  const icon = document.createElement('div');
+  icon.className = 'floating-icon';
+  icon.style.left = e.pageX + 'px';
+  icon.style.top = e.pageY + 'px';
+  icon.textContent = Math.random() > 0.5 ? '💖' : '⭐';
+  document.body.appendChild(icon);
+  setTimeout(() => icon.remove(), 1500);
+});
+
+// ===== Exploding hearts on click =====
+document.addEventListener('click', e => {
+  for (let i = 0; i < 5; i++) {
+    const icon = document.createElement('div');
+    icon.className = 'floating-icon';
+    icon.style.left = (e.pageX + (Math.random() * 50 - 25)) + 'px';
+    icon.style.top = (e.pageY + (Math.random() * 50 - 25)) + 'px';
+    icon.textContent = Math.random() > 0.5 ? '💖' : '🌸';
+    icon.style.animationDuration = (1 + Math.random()) + 's';
+    document.body.appendChild(icon);
+    setTimeout(() => icon.remove(), 1500);
+  }
+});
+</script>
+</body>
+</html>
